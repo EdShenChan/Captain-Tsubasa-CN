@@ -97,6 +97,21 @@
 }
 .column-item .col-body p:last-child { margin-bottom: 0; }
 
+/* 「分栏」小节引导条：顶部品牌色分隔线 + 浅底 + 加粗 */
+.column-item .col-body .col-secbar {
+  margin: 32px 0 18px;
+  padding: 12px 16px;
+  border-top: 3px solid var(--brand, #1400ff);
+  background: #f6f7f9;
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink, #333);
+  letter-spacing: .01em;
+}
+
 /* 署名 */
 .column-item .col-sign {
   margin-top: 24px;

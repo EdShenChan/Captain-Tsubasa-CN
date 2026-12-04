@@ -52,10 +52,13 @@
     const signParas = col.body.filter(isSign);
     const bodyParas = col.body.filter(function (p) { return !isSign(p); });
 
-    // 正文段落
+    // 正文段落（以「## 」开头的段落渲染为「分栏」小节引导条）
     const bodyHtml = bodyParas.map(function (p) {
-      const safe = p.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      return '<p>' + safe.replace(/\n/g, '<br>') + '</p>';
+      const isBar = p.indexOf('## ') === 0;
+      const raw = isBar ? p.slice(3) : p;
+      const safe = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const inner = safe.replace(/\n/g, '<br>');
+      return isBar ? '<p class="col-secbar">' + inner + '</p>' : '<p>' + inner + '</p>';
     }).join('');
 
     // 采访评论段（heading + 圆形头像 + 正文左对齐缩进，仿采访页 iv-a 发言格式）
